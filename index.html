@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>זוהרת ניר כהן — אשת תוכן</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Public+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'DanaBenOved';
+      src: url('DanaBenOved_FS/DanaBenOved-Regular.woff2') format('woff2'),
+           url('DanaBenOved_FS/DanaBenOved-Regular.woff') format('woff'),
+           url('DanaBenOved_FS/DanaBenOved-Regular.ttf') format('truetype');
+      font-weight: normal; font-style: normal; font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #0C0A07;
+      --ink-2:    #181410;
+      --parch:    #F5EBD8;
+      --parch-2:  #EDE0C8;
+      --parch-3:  #DECCB0;
+      --terra:    #9E3210;
+      --terra-l:  #BE4820;
+      --sand:     #C9A870;
+      --sand-l:   #DFC08A;
+      --muted-fg: #6B5540;
+      --ease: cubic-bezier(0.16,1,0.3,1);
+      --f-d: 'Frank Ruhl Libre', serif;
+      --f-b: 'Public Sans', sans-serif;
+      --f-h: 'DanaBenOved', cursive;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--f-b);
+      background: var(--parch);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.032; pointer-events: none; z-index: 9997;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed; top: 0; right: 0; left: 0; z-index: 300;
+      height: 60px; padding: 0 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .4s, border-color .4s;
+    }
+    .nav.scrolled {
+      background: rgba(12,10,7,.93);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,168,112,.14);
+    }
+    .nav-mark {
+      font-family: var(--f-d); font-weight: 700; font-size: .95rem;
+      color: var(--sand); text-decoration: none; letter-spacing: .06em;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-size: .67rem; font-weight: 500; letter-spacing: .2em;
+      text-transform: uppercase; color: rgba(245,235,216,.45);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--sand); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; background: var(--ink);
+      display: flex; flex-direction: column;
+      justify-content: flex-end; position: relative; overflow: hidden;
+    }
+
+    .hero-photo {
+      position: absolute; left: 0; top: 0;
+      width: 52%; height: 100%;
+      object-fit: cover; object-position: top center;
+      opacity: .32;
+      -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.95) 45%, transparent 100%);
+      mask-image: linear-gradient(to right, rgba(0,0,0,.95) 45%, transparent 100%);
+    }
+
+    .hero-wm {
+      position: absolute; bottom: -40px; left: -24px;
+      font-family: var(--f-d); font-weight: 900;
+      font-size: clamp(140px,22vw,320px);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201,168,112,.06);
+      line-height: 1; user-select: none; pointer-events: none; white-space: nowrap;
+    }
+
+    .hero-body { position: relative; z-index: 2; padding: 0 60px 72px; }
+
+    .hero-rule {
+      width: 40px; height: 1px; background: var(--terra-l); margin-bottom: 28px;
+      opacity: 0; animation: wipe .8s var(--ease) .2s forwards;
+    }
+
+    .hero-eyebrow {
+      font-size: .65rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--terra-l); font-weight: 500; margin-bottom: 18px;
+      opacity: 0; animation: up .9s var(--ease) .35s forwards;
+    }
+
+    .hero-name {
+      font-family: var(--f-d); font-weight: 900; line-height: .88; margin-bottom: 36px;
+      opacity: 0; animation: up 1s var(--ease) .5s forwards;
+    }
+    .hero-name .fn { display: block; font-size: clamp(72px,13vw,172px); color: var(--parch); letter-spacing: -.02em; }
+    .hero-name .ln { display: block; font-size: clamp(30px,5vw,64px); color: var(--sand); font-weight: 300; letter-spacing: .06em; margin-top: 10px; }
+
+    .hero-sep {
+      width: 480px; max-width: 100%; height: 1px;
+      background: linear-gradient(to left, transparent, rgba(201,168,112,.5) 60%, transparent);
+      margin-bottom: 26px;
+      opacity: 0; animation: fadein 1s var(--ease) .78s forwards;
+    }
+
+    /* HANDWRITING tagline in hero */
+    .hero-tag {
+      font-family: var(--f-h);
+      font-size: clamp(24px,3.2vw,40px);
+      color: rgba(245,235,216,.75);
+      max-width: 560px; line-height: 1.65; margin-bottom: 48px;
+      opacity: 0; animation: up 1s var(--ease) .88s forwards;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; gap: 32px;
+      opacity: 0; animation: up 1s var(--ease) 1.05s forwards;
+    }
+    .btn-primary {
+      padding: 13px 38px; background: var(--terra);
+      border: 1px solid var(--terra); color: var(--parch);
+      font-size: .75rem; font-weight: 500; letter-spacing: .16em;
+      text-transform: uppercase; text-decoration: none;
+      transition: background .25s, transform .2s; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--terra-l); transform: translateY(-2px); }
+
+    .btn-ghost {
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+      color: rgba(245,235,216,.38); text-decoration: none;
+      border-bottom: 1px solid rgba(245,235,216,.16); padding-bottom: 2px;
+      transition: color .2s, border-color .2s;
+    }
+    .btn-ghost:hover { color: var(--sand); border-color: var(--sand); }
+
+    .hero-stats {
+      position: relative; z-index: 2;
+      border-top: 1px solid rgba(201,168,112,.14);
+      display: grid; grid-template-columns: repeat(4,1fr);
+      opacity: 0; animation: fadein 1s var(--ease) 1.25s forwards;
+    }
+    .stat { padding: 24px 28px; border-left: 1px solid rgba(201,168,112,.1); display: flex; flex-direction: column; gap: 4px; }
+    .stat:last-child { border-left: none; }
+    .st-n { font-family: var(--f-d); font-size: 1.8rem; font-weight: 700; color: var(--sand); line-height: 1; }
+    .st-l { font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(245,235,216,.35); }
+
+    /* ── ABOUT ── */
+    .about { background: var(--parch); padding: 120px 60px; display: grid; grid-template-columns: 2fr 3fr; gap: 80px; align-items: start; }
+
+    .photo-frame { position: relative; width: 100%; }
+    .photo-frame::before {
+      content: ''; position: absolute;
+      top: -10px; right: -10px; bottom: 10px; left: 10px;
+      border: 1px solid var(--sand); z-index: 0;
+    }
+    .photo-frame img { position: relative; z-index: 1; width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; display: block; filter: sepia(.12) contrast(1.04); }
+
+    /* handwriting caption */
+    .photo-cap { font-family: var(--f-h); font-size: 1rem; color: var(--terra); margin-top: 16px; text-align: center; letter-spacing: .02em; }
+
+    .about-text .lbl { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--terra); font-weight: 500; margin-bottom: 18px; display: block; }
+    .about-text h2 { font-family: var(--f-d); font-size: clamp(26px,3.2vw,44px); font-weight: 700; line-height: 1.1; color: var(--ink); margin-bottom: 36px; }
+    .about-text p { font-size: .97rem; line-height: 1.88; color: var(--muted-fg); font-weight: 300; margin-bottom: 18px; }
+    .about-text p strong { color: var(--ink); font-weight: 500; }
+    .about-text a { color: var(--terra); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* handwriting pull quote in about */
+    .about-quote {
+      font-family: var(--f-h);
+      font-size: clamp(20px,2.5vw,28px);
+      color: var(--terra);
+      line-height: 1.55;
+      padding: 24px 0 24px 0;
+      border-top: 1px solid var(--parch-3);
+      border-bottom: 1px solid var(--parch-3);
+      margin: 28px 0;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--parch-3); }
+    .tag { padding: 5px 14px; border: 1px solid var(--parch-3); font-size: .68rem; letter-spacing: .08em; color: #8A7060; transition: border-color .2s, color .2s; cursor: default; }
+    .tag:hover { border-color: var(--terra); color: var(--terra); }
+
+    /* ── SCRIPTS ── */
+    .scripts { background: #111009; padding: 110px 0; }
+
+    .scripts-hd { padding: 0 60px 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; border-bottom: 1px solid rgba(201,168,112,.1); margin-bottom: 52px; }
+    .scripts-hd .lbl { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--terra-l); font-weight: 500; margin-bottom: 16px; display: block; }
+    .scripts-hd h2 { font-family: var(--f-d); font-size: clamp(28px,4vw,56px); font-weight: 700; line-height: 1.05; color: var(--parch); }
+    .scripts-hd p { font-size: .9rem; line-height: 1.8; color: rgba(245,235,216,.42); font-weight: 300; }
+
+    .vstrip { display: flex; gap: 18px; padding: 0 60px 16px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(201,168,112,.18) transparent; }
+    .vstrip::-webkit-scrollbar { height: 2px; }
+    .vstrip::-webkit-scrollbar-thumb { background: rgba(201,168,112,.22); }
+
+    .vc { flex: 0 0 340px; scroll-snap-align: start; background: #1A1612; border: 1px solid rgba(201,168,112,.07); transition: border-color .3s, transform .3s; }
+    .vc:hover { border-color: rgba(201,168,112,.28); transform: translateY(-5px); }
+
+    /* Click-to-play thumbnail */
+    .vc-cover {
+      position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; cursor: pointer;
+    }
+    .vc-cover img {
+      position: absolute; top: 0; right: 0; width: 100%; height: 100%;
+      object-fit: cover; transition: transform .4s var(--ease);
+    }
+    .vc:hover .vc-cover img { transform: scale(1.04); }
+
+    .vc-play {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 58px; height: 58px;
+      background: rgba(12,10,7,.65);
+      border: 1.5px solid rgba(201,168,112,.5);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, border-color .2s, transform .2s;
+      z-index: 2;
+    }
+    .vc-cover:hover .vc-play { background: var(--terra); border-color: var(--terra); transform: translate(-50%,-50%) scale(1.1); }
+    .vc-play svg { width: 20px; height: 20px; fill: var(--parch); margin-right: -3px; }
+
+    .vc-info { padding: 16px 18px; border-top: 1px solid rgba(201,168,112,.07); }
+    .vc-client { font-size: .58rem; letter-spacing: .24em; text-transform: uppercase; color: var(--terra-l); font-weight: 500; margin-bottom: 6px; }
+    .vc-title { font-family: var(--f-d); font-size: .98rem; font-weight: 500; color: var(--parch); }
+
+    /* social link cards */
+    .vc-social .vc-thumb {
+      aspect-ratio: 16/9; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+      text-decoration: none; position: relative; overflow: hidden;
+    }
+    .vc-social.fb .vc-thumb { background: #1C1410; }
+    .vc-social.ig .vc-thumb { background: linear-gradient(135deg,#26162A 0%,#1A1016 60%,#1C1410 100%); }
+
+    .play-ring { width: 52px; height: 52px; border: 1.5px solid rgba(201,168,112,.38); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: border-color .2s, background .2s; }
+    .vc-thumb:hover .play-ring { border-color: var(--sand); background: rgba(201,168,112,.1); }
+    .play-ring svg { width: 17px; height: 17px; fill: var(--sand); margin-right: -3px; }
+    .vc-thumb-lbl { font-size: .68rem; letter-spacing: .14em; color: rgba(245,235,216,.38); }
+
+    /* ── NEWSLETTERS ── */
+    .newsletters { background: var(--parch-2); padding: 110px 60px; }
+    .nl-top { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; margin-bottom: 68px; }
+    .nl-top .lbl { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--terra); font-weight: 500; margin-bottom: 16px; display: block; }
+    .nl-top h2 { font-family: var(--f-d); font-size: clamp(26px,3.5vw,48px); font-weight: 700; line-height: 1.1; color: var(--ink); }
+    .nl-top p { font-size: .9rem; line-height: 1.82; color: var(--muted-fg); font-weight: 300; }
+
+    .nl-toc { border-top: 2px solid var(--ink); }
+    .nl-row { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; border-bottom: 1px solid var(--parch-3); text-decoration: none; color: inherit; transition: background .2s; }
+    .nl-row:hover { background: rgba(158,50,16,.04); }
+    .nl-row:hover .nl-arr { transform: translateX(-7px); color: var(--terra); }
+
+    .nl-n { font-family: var(--f-d); font-size: .68rem; font-weight: 700; color: var(--terra); padding: 22px 16px 22px 0; letter-spacing: .06em; }
+    .nl-t { font-family: var(--f-d); font-size: clamp(13px,1.5vw,17px); font-weight: 500; color: var(--ink); padding: 22px 20px; border-right: 1px solid var(--parch-3); border-left: 1px solid var(--parch-3); }
+    .nl-side { padding: 22px 0 22px 20px; display: flex; align-items: center; gap: 16px; }
+    .nl-tag { font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; color: #9A8060; }
+    .nl-arr { font-size: 1rem; color: var(--parch-3); transition: transform .25s, color .25s; }
+
+    /* ── LANDING PAGES ── */
+    .landings { background: var(--parch); padding: 110px 60px; }
+    .landings-hd { margin-bottom: 72px; }
+    .landings-hd .lbl { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--terra); font-weight: 500; margin-bottom: 18px; display: block; }
+    .landings-hd h2 { font-family: var(--f-d); font-size: clamp(28px,4vw,54px); font-weight: 700; line-height: 1.05; color: var(--ink); }
+
+    .lp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    .lp-card {
+      border: 1px solid var(--parch-3); text-decoration: none;
+      display: flex; flex-direction: column;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+      overflow: hidden;
+      background: var(--parch-2);
+    }
+    .lp-card:hover { border-color: var(--terra); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(12,10,7,.1); }
+
+    .lp-preview {
+      width: 100%; aspect-ratio: 16/9;
+      background: var(--ink-2);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+    .lp-preview-url {
+      font-family: var(--f-b); font-size: .65rem; letter-spacing: .12em;
+      color: rgba(245,235,216,.3); text-transform: lowercase;
+    }
+
+    /* screen mockup inside preview */
+    .lp-screen {
+      position: absolute; inset: 12px;
+      background: #F8F4EE;
+      border-radius: 2px;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.4);
+    }
+    .lp-screen-bar {
+      height: 18px; background: #E8E0D4;
+      display: flex; align-items: center; gap: 4px; padding: 0 8px;
+      flex-shrink: 0;
+    }
+    .lp-dot { width: 5px; height: 5px; border-radius: 50%; }
+    .lp-dot:nth-child(1) { background: #FF6058; }
+    .lp-dot:nth-child(2) { background: #FFBD2E; }
+    .lp-dot:nth-child(3) { background: #28CA41; }
+    .lp-screen-content {
+      flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 10px;
+      background: linear-gradient(to bottom, #F8F4EE, #EDE0C8);
+    }
+    .lp-line { height: 5px; border-radius: 2px; background: rgba(12,10,7,.12); }
+    .lp-line.wide { width: 70%; }
+    .lp-line.med  { width: 45%; }
+    .lp-line.short { width: 30%; }
+    .lp-line.accent { background: rgba(158,50,16,.35); height: 8px; width: 55%; margin-top: 4px; }
+
+    .lp-body { padding: 24px 28px; }
+    .lp-cat { font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: var(--terra); font-weight: 500; margin-bottom: 10px; }
+    .lp-title { font-family: var(--f-d); font-size: clamp(16px,2vw,22px); font-weight: 700; color: var(--ink); line-height: 1.3; margin-bottom: 10px; }
+    .lp-desc { font-size: .85rem; color: var(--muted-fg); line-height: 1.7; font-weight: 300; margin-bottom: 18px; }
+    .lp-link { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--terra); display: flex; align-items: center; gap: 6px; }
+    .lp-arr { display: inline-block; transition: transform .25s; }
+    .lp-card:hover .lp-arr { transform: translateX(-5px); }
+
+    /* ── ARTICLES ── */
+    .articles { background: var(--ink-2); padding: 110px 60px; }
+    .articles-hd { margin-bottom: 72px; }
+    .articles-hd .lbl { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--terra-l); font-weight: 500; margin-bottom: 18px; display: block; }
+    .articles-hd h2 { font-family: var(--f-d); font-size: clamp(34px,6vw,78px); font-weight: 700; line-height: 1; color: var(--parch); max-width: 660px; }
+
+    .ag { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+
+    .ac { background: rgba(255,255,255,.03); padding: 48px 44px; text-decoration: none; display: flex; flex-direction: column; border: 1px solid transparent; transition: background .3s, border-color .3s; position: relative; overflow: hidden; }
+    .ac::after { content: ''; position: absolute; bottom: 0; right: 0; width: 100%; height: 2px; background: var(--terra); transform: scaleX(0); transform-origin: left; transition: transform .42s var(--ease); }
+    .ac:hover { background: rgba(255,255,255,.05); border-color: rgba(201,168,112,.1); }
+    .ac:hover::after { transform: scaleX(1); }
+
+    .ac-bg { position: absolute; bottom: 16px; left: 28px; font-family: var(--f-d); font-size: 7rem; font-weight: 900; color: rgba(201,168,112,.05); line-height: 1; user-select: none; transition: color .3s; }
+    .ac:hover .ac-bg { color: rgba(201,168,112,.09); }
+
+    .ac-pub { font-size: .6rem; letter-spacing: .24em; text-transform: uppercase; color: var(--terra-l); font-weight: 500; margin-bottom: 20px; position: relative; z-index: 1; }
+    .ac-title { font-family: var(--f-d); font-size: clamp(18px,2.2vw,26px); font-weight: 500; color: var(--parch); line-height: 1.35; margin-bottom: 18px; position: relative; z-index: 1; }
+    .ac-desc { font-size: .87rem; color: rgba(245,235,216,.4); line-height: 1.75; font-weight: 300; flex: 1; position: relative; z-index: 1; }
+    .ac-cta { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sand); margin-top: 32px; display: flex; align-items: center; gap: 8px; position: relative; z-index: 1; }
+    .ac-arr { display: inline-block; transition: transform .25s; }
+    .ac:hover .ac-arr { transform: translateX(-6px); }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--ink); padding: 152px 60px; text-align: center; position: relative; overflow: hidden; }
+    .contact-wm { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: var(--f-d); font-weight: 900; font-size: clamp(70px,16vw,240px); color: transparent; -webkit-text-stroke: 1px rgba(201,168,112,.06); white-space: nowrap; user-select: none; pointer-events: none; line-height: 1; }
+    .contact-in { position: relative; z-index: 2; }
+    .contact-in .lbl { font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--terra-l); font-weight: 500; display: inline-block; margin-bottom: 22px; }
+    .contact-hed { font-family: var(--f-d); font-size: clamp(36px,7vw,86px); font-weight: 900; color: var(--parch); line-height: 1; margin-bottom: 28px; }
+    .contact-hed em { font-style: normal; color: var(--terra-l); }
+    .contact-sub { font-size: .97rem; line-height: 1.82; color: rgba(245,235,216,.46); max-width: 420px; margin: 0 auto 48px; font-weight: 300; }
+    .contact-btn { display: inline-block; padding: 16px 50px; border: 1px solid var(--terra); color: var(--parch); font-size: .78rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: background .25s, transform .2s; }
+    .contact-btn:hover { background: var(--terra); transform: translateY(-3px); }
+
+    /* ── FOOTER ── */
+    footer { background: #070604; padding: 26px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(201,168,112,.07); }
+    .f-name { font-family: var(--f-d); font-size: .78rem; font-weight: 500; color: rgba(245,235,216,.35); letter-spacing: .06em; }
+    .f-copy { font-family: var(--f-h); font-size: .95rem; color: rgba(245,235,216,.25); }
+
+    /* ── REVEAL ── */
+    .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .rv.in { opacity: 1; transform: none; }
+
+    @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes wipe { from { opacity: 0; transform: scaleX(0); transform-origin: right; } to { opacity: 1; transform: scaleX(1); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 860px) {
+      .nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero-photo { width: 100%; opacity: .18; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.8) 40%, transparent 100%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.8) 40%, transparent 100%); }
+      .hero-body { padding: 0 28px 56px; }
+      .hero-stats { grid-template-columns: repeat(2,1fr); }
+      .stat { padding: 18px 20px; }
+      .about { grid-template-columns: 1fr; gap: 44px; padding: 80px 28px; }
+      .photo-frame { max-width: 260px; margin: 0 auto; }
+      .scripts { padding: 80px 0; }
+      .scripts-hd { grid-template-columns: 1fr; padding: 0 28px 40px; gap: 20px; }
+      .vstrip { padding: 0 28px 16px; }
+      .vc { flex: 0 0 280px; }
+      .newsletters { padding: 80px 28px; }
+      .nl-top { grid-template-columns: 1fr; gap: 20px; }
+      .nl-t { font-size: 13px; }
+      .landings { padding: 80px 28px; }
+      .lp-grid { grid-template-columns: 1fr; }
+      .articles { padding: 80px 28px; }
+      .ag { grid-template-columns: 1fr; gap: 1px; }
+      .ac { padding: 36px 28px; }
+      .contact { padding: 100px 28px; }
+      footer { padding: 22px 28px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a class="nav-mark" href="#">ז.נ.כ</a>
+  <ul class="nav-links">
+    <li><a href="#about">עלי</a></li>
+    <li><a href="#scripts">תסריטים</a></li>
+    <li><a href="#newsletters">דיוורים</a></li>
+    <li><a href="#landings">דפי נחיתה</a></li>
+    <li><a href="#articles">כתבות</a></li>
+    <li><a href="#contact">צרו קשר</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="73019659_10216005461989552_2325373110271868928_n.jpg" alt="" class="hero-photo" aria-hidden="true" />
+  <div class="hero-wm" aria-hidden="true">תוכן</div>
+
+  <div class="hero-body">
+    <div class="hero-rule"></div>
+    <p class="hero-eyebrow">אשת תוכן &nbsp;·&nbsp; תחקירנית &nbsp;·&nbsp; מנהלת דיגיטל &nbsp;·&nbsp; מודיעין</p>
+    <h1 class="hero-name">
+      <span class="fn">זוהרת</span>
+      <span class="ln">ניר כהן</span>
+    </h1>
+    <div class="hero-sep"></div>
+    <p class="hero-tag">
+      אוהבת מילים, רעיונות, ותוכן עשוי היטב.<br>
+      מתמחה בעולמות התיירות והקולינריה,<br>
+      אבל יודעת לכתוב כל דבר אחרי תחקיר טוב.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">בואו נעבוד ביחד</a>
+      <a href="#scripts" class="btn-ghost">לצפות בעבודות</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><span class="st-n">55K</span><span class="st-l">קהילת פודוס</span></div>
+    <div class="stat"><span class="st-n">8+</span><span class="st-l">פרסומות ותסריטים</span></div>
+    <div class="stat"><span class="st-n">7</span><span class="st-l">דיוורים שיווקיים</span></div>
+    <div class="stat"><span class="st-n">מודיעין</span><span class="st-l">עיר הבית</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="rv">
+    <div class="photo-frame">
+      <img src="73019659_10216005461989552_2325373110271868928_n.jpg" alt="זוהרת ניר כהן" />
+    </div>
+    <p class="photo-cap">זוהרת ניר כהן</p>
+  </div>
+
+  <div class="about-text rv">
+    <span class="lbl">מי אני</span>
+    <h2>לוקחת את הסיפור<br>ממחשבה לרגש</h2>
+    <p>אני <strong>זוהרת ניר כהן</strong> — תחקירנית, כותבת ועורכת תוכן עם ניסיון עשיר בשיווק דיגיטלי, קולינריה ותיירות.</p>
+    <p>כיום <strong>מנהלת דיגיטל בחברת תיירות ירושלמית</strong> — אחראית על אסטרטגיית תוכן, קמפיינים ודיוורים שיווקיים. במקביל, מנהלת <strong>קהילת פודוס עם 55 אלף עוקבים</strong>.</p>
+    <p>לשעבר עורכת אתר <a href="http://leeba.org.il/" target="_blank" rel="noopener"><strong>ליבא</strong></a>. מאמינה שכל תוכן טוב מתחיל בסיפור אמיתי.</p>
+    <blockquote class="about-quote">
+      "אוהבת מילים, רעיונות, ותוכן עשוי היטב"
+    </blockquote>
+    <div class="tags">
+      <span class="tag">תסריטאות</span>
+      <span class="tag">עריכת תוכן</span>
+      <span class="tag">מנהלת דיגיטל</span>
+      <span class="tag">קהילות</span>
+      <span class="tag">תחקיר</span>
+      <span class="tag">קולינריה</span>
+      <span class="tag">תיירות</span>
+      <span class="tag">דיוורים</span>
+      <span class="tag">כתבות עומק</span>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPTS / VIDEOS -->
+<section class="scripts" id="scripts">
+  <div class="scripts-hd rv">
+    <div>
+      <span class="lbl">תסריטים ופרסומות</span>
+      <h2>כשמילים<br>מקבלות חיים</h2>
+    </div>
+    <p>תסריטים לסרטוני תדמית, פרסומות ורילס לקמפיינים דיגיטליים. לחצו על הסרטון לצפייה.</p>
+  </div>
+
+  <div class="vstrip rv">
+
+    <div class="vc">
+      <div class="vc-cover" data-vid="uKd_3W8k93E">
+        <img src="https://img.youtube.com/vi/uKd_3W8k93E/hqdefault.jpg" alt="פרסומת אותנטיק" loading="lazy" />
+        <button class="vc-play" aria-label="הפעל סרטון"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="vc-info"><p class="vc-client">אותנטיק</p><p class="vc-title">פרסומת לאותנטיק</p></div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-cover" data-vid="8DVrA2-Kp0g">
+        <img src="https://img.youtube.com/vi/8DVrA2-Kp0g/hqdefault.jpg" alt="פרסומת ואהבת" loading="lazy" />
+        <button class="vc-play" aria-label="הפעל סרטון"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="vc-info"><p class="vc-client">רשת ואהבת</p><p class="vc-title">פרסומת לרשת ואהבת</p></div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-cover" data-vid="LttgTzDmQGg">
+        <img src="https://img.youtube.com/vi/LttgTzDmQGg/hqdefault.jpg" alt="פרסומת ואהבת ב" loading="lazy" />
+        <button class="vc-play" aria-label="הפעל סרטון"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="vc-info"><p class="vc-client">רשת ואהבת</p><p class="vc-title">פרסומת — גרסה ב׳</p></div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-cover" data-vid="NGsI5UabduY">
+        <img src="https://img.youtube.com/vi/NGsI5UabduY/hqdefault.jpg" alt="חתונה בקמפוס" loading="lazy" />
+        <button class="vc-play" aria-label="הפעל סרטון"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="vc-info"><p class="vc-client">קמפוס</p><p class="vc-title">חתונה בקמפוס</p></div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-cover" data-vid="bHsDcwUS1lk">
+        <img src="https://img.youtube.com/vi/bHsDcwUS1lk/hqdefault.jpg" alt="מיזם גט חסד" loading="lazy" />
+        <button class="vc-play" aria-label="הפעל סרטון"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="vc-info"><p class="vc-client">מיזם חברתי</p><p class="vc-title">מיזם גט חסד</p></div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-cover" data-vid="6w9H3FGTErI">
+        <img src="https://img.youtube.com/vi/6w9H3FGTErI/hqdefault.jpg" alt="עריכת תסריט" loading="lazy" />
+        <button class="vc-play" aria-label="הפעל סרטון"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="vc-info"><p class="vc-client">עריכת תסריט</p><p class="vc-title">סרטון תדמית</p></div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-cover" data-vid="FbXbKJL_Dzs">
+        <img src="https://img.youtube.com/vi/FbXbKJL_Dzs/hqdefault.jpg" alt="טרא נדל״ן" loading="lazy" />
+        <button class="vc-play" aria-label="הפעל סרטון"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="vc-info"><p class="vc-client">טרא נדל״ן</p><p class="vc-title">סרטון תדמית לחברת נדל״ן</p></div>
+    </div>
+
+    <!-- Instagram -->
+    <div class="vc vc-social ig">
+      <a class="vc-thumb" href="https://www.instagram.com/reels/DKsByNqIcpM/" target="_blank" rel="noopener" aria-label="ריל באינסטגרם">
+        <div class="play-ring"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <span class="vc-thumb-lbl">Instagram Reel</span>
+      </a>
+      <div class="vc-info"><p class="vc-client">אינסטגרם · ריל</p><p class="vc-title">תסריט לריל</p></div>
+    </div>
+
+    <!-- Facebook -->
+    <div class="vc vc-social fb">
+      <a class="vc-thumb" href="https://www.facebook.com/share/v/18wHFoAqtU/" target="_blank" rel="noopener" aria-label="סרטון בפייסבוק">
+        <div class="play-ring"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <span class="vc-thumb-lbl">Facebook Video</span>
+      </a>
+      <div class="vc-info"><p class="vc-client">פייסבוק · קמפיין</p><p class="vc-title">סרטון לקמפיין</p></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NEWSLETTERS -->
+<section class="newsletters" id="newsletters">
+  <div class="nl-top rv">
+    <div>
+      <span class="lbl">דיוורים שיווקיים</span>
+      <h2>כותבת ומעצבת<br>מא׳ עד ת׳</h2>
+    </div>
+    <p>דיוורים שכתבתי (ובחלקם גם עיצבתי) עבור חברת התיירות. כל דיוור — סיפור קצר שמזמין לחוות את ירושלים.</p>
+  </div>
+
+  <div class="nl-toc rv">
+    <a class="nl-row" href="https://mailchi.mp/39f854a6a951/a2a1i4lqu9-13970220?e=28959fe6e6" target="_blank" rel="noopener">
+      <span class="nl-n">01</span><span class="nl-t">דיוור שיווקי — חברת תיירות ירושלמית</span>
+      <span class="nl-side"><span class="nl-tag">תיירות</span><span class="nl-arr">←</span></span>
+    </a>
+    <a class="nl-row" href="https://mailchi.mp/2dfa8287e1e5/a2a1i4lqu9-13969935?e=28959fe6e6" target="_blank" rel="noopener">
+      <span class="nl-n">02</span><span class="nl-t">דיוור שיווקי — חברת תיירות ירושלמית</span>
+      <span class="nl-side"><span class="nl-tag">תיירות</span><span class="nl-arr">←</span></span>
+    </a>
+    <a class="nl-row" href="https://mailchi.mp/fe244f1bf14b/a2a1i4lqu9-13967021?e=28959fe6e6" target="_blank" rel="noopener">
+      <span class="nl-n">03</span><span class="nl-t">דיוור שיווקי — חברת תיירות ירושלמית</span>
+      <span class="nl-side"><span class="nl-tag">תיירות</span><span class="nl-arr">←</span></span>
+    </a>
+    <a class="nl-row" href="https://mailchi.mp/eb3136fba0cc/a2a1i4lqu9-13969024?e=28959fe6e6" target="_blank" rel="noopener">
+      <span class="nl-n">04</span><span class="nl-t">דיוור שיווקי — חברת תיירות ירושלמית</span>
+      <span class="nl-side"><span class="nl-tag">תיירות</span><span class="nl-arr">←</span></span>
+    </a>
+    <a class="nl-row" href="https://mailchi.mp/10c3421bf414/a2a1i4lqu9-13967675?e=28959fe6e6" target="_blank" rel="noopener">
+      <span class="nl-n">05</span><span class="nl-t">דיוור שיווקי — חברת תיירות ירושלמית</span>
+      <span class="nl-side"><span class="nl-tag">תיירות</span><span class="nl-arr">←</span></span>
+    </a>
+    <a class="nl-row" href="https://mailchi.mp/f138d16858df/a2a1i4lqu9-13970030?e=28959fe6e6" target="_blank" rel="noopener">
+      <span class="nl-n">06</span><span class="nl-t">דיוור שיווקי — חברת תיירות ירושלמית</span>
+      <span class="nl-side"><span class="nl-tag">תיירות</span><span class="nl-arr">←</span></span>
+    </a>
+    <a class="nl-row" href="https://mailchi.mp/388aa7ccf724/a2a1i4lqu9-13972893?e=28959fe6e6" target="_blank" rel="noopener">
+      <span class="nl-n">07</span><span class="nl-t">דיוור שיווקי — חברת תיירות ירושלמית</span>
+      <span class="nl-side"><span class="nl-tag">תיירות</span><span class="nl-arr">←</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- LANDING PAGES -->
+<section class="landings" id="landings">
+  <div class="landings-hd rv">
+    <span class="lbl">דפי נחיתה</span>
+    <h2>כתיבה שממירה<br>מבקרים ללקוחות</h2>
+  </div>
+
+  <div class="lp-grid">
+    <a class="lp-card rv" href="https://dr-dadi.co.il/harada-dentalit/" target="_blank" rel="noopener">
+      <div class="lp-preview">
+        <div class="lp-screen">
+          <div class="lp-screen-bar">
+            <span class="lp-dot"></span><span class="lp-dot"></span><span class="lp-dot"></span>
+          </div>
+          <div class="lp-screen-content">
+            <div class="lp-line accent"></div>
+            <div class="lp-line wide"></div>
+            <div class="lp-line med"></div>
+            <div class="lp-line short" style="margin-top:6px"></div>
+            <div class="lp-line wide"></div>
+            <div class="lp-line med"></div>
+          </div>
+        </div>
+      </div>
+      <div class="lp-body">
+        <p class="lp-cat">רפואה · שיניים</p>
+        <h3 class="lp-title">ד״ר דדי — Harada Dentalit</h3>
+        <p class="lp-desc">דף נחיתה לקליניקת שיניים — כתיבה שיווקית שמשלבת מקצועיות ואמינות עם מסר ברור.</p>
+        <span class="lp-link">לצפייה בדף <span class="lp-arr">←</span></span>
+      </div>
+    </a>
+
+    <a class="lp-card rv" href="https://chanitzamer.co.il/" target="_blank" rel="noopener">
+      <div class="lp-preview">
+        <div class="lp-screen">
+          <div class="lp-screen-bar">
+            <span class="lp-dot"></span><span class="lp-dot"></span><span class="lp-dot"></span>
+          </div>
+          <div class="lp-screen-content">
+            <div class="lp-line accent"></div>
+            <div class="lp-line wide"></div>
+            <div class="lp-line med"></div>
+            <div class="lp-line short" style="margin-top:6px"></div>
+            <div class="lp-line wide"></div>
+            <div class="lp-line med"></div>
+          </div>
+        </div>
+      </div>
+      <div class="lp-body">
+        <p class="lp-cat">אתר אישי</p>
+        <h3 class="lp-title">חני צמר</h3>
+        <p class="lp-desc">אתר אישי — כתיבה שמשקפת את האישיות, את המסר ואת הקהל הנכון.</p>
+        <span class="lp-link">לצפייה בדף <span class="lp-arr">←</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="articles" id="articles">
+  <div class="articles-hd rv">
+    <span class="lbl">כתיבה וכתבות</span>
+    <h2>עיתונאות,<br>תחקיר וקולינריה</h2>
+  </div>
+
+  <div class="ag">
+    <a class="ac rv" href="https://share.google/7K0h8KAPQfJr14sld" target="_blank" rel="noopener">
+      <span class="ac-bg" aria-hidden="true">01</span>
+      <p class="ac-pub">המקום · מגזין</p>
+      <h3 class="ac-title">כתבות זוהרת ניר כהן במגזין המקום</h3>
+      <p class="ac-desc">כתבות עומק ותחקירים שפורסמו במגזין המקום — עיתונאות איכותית ותוכן בעל ערך.</p>
+      <span class="ac-cta">לקריאה <span class="ac-arr">←</span></span>
+    </a>
+    <a class="ac rv" href="https://share.google/c0bNSlSQghKcFp0Rg" target="_blank" rel="noopener">
+      <span class="ac-bg" aria-hidden="true">02</span>
+      <p class="ac-pub">מאקו · אוכל טוב</p>
+      <h3 class="ac-title">כתבות קולינריות — פודוס במאקו</h3>
+      <p class="ac-desc">כתבות קולינריות של קהילת פודוס בערוץ "אוכל טוב" — מסעדות, מתכונים וטעמים.</p>
+      <span class="ac-cta">לקריאה <span class="ac-arr">←</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-wm" aria-hidden="true">מילים</div>
+  <div class="contact-in rv">
+    <span class="lbl">צרו קשר</span>
+    <h2 class="contact-hed">יש לכם<br><em>סיפור</em> לספר?</h2>
+    <p class="contact-sub">מחפשים כותבת, תסריטאית או מנהלת תוכן שתוציא מכם את הסיפור הכי טוב? בואו נדבר.</p>
+    <a class="contact-btn" href="mailto:Zoheret.cohen@gmail.com">שלחו לי מייל</a>
+  </div>
+</section>
+
+<footer>
+  <span class="f-name">זוהרת ניר כהן — אשת תוכן</span>
+  <span class="f-copy">מודיעין · 2025</span>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 36);
+  }, { passive: true });
+
+  // Scroll reveal with stagger
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const siblings = e.target.parentElement
+        ? [...e.target.parentElement.querySelectorAll('.rv:not(.in)')]
+        : [];
+      const i = siblings.indexOf(e.target);
+      setTimeout(() => e.target.classList.add('in'), i * 90);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.07, rootMargin: '0px 0px -28px 0px' });
+
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // Click-to-play YouTube thumbnails
+  document.querySelectorAll('.vc-cover').forEach(cover => {
+    cover.addEventListener('click', () => {
+      const vid = cover.dataset.vid;
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:relative;padding-bottom:56.25%;height:0;overflow:hidden';
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube.com/embed/${vid}?autoplay=1&rel=0`;
+      iframe.allow = 'autoplay; encrypted-media; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.style.cssText = 'position:absolute;top:0;right:0;width:100%;height:100%;border:none';
+      wrap.appendChild(iframe);
+      cover.replaceWith(wrap);
+    });
+  });
+</script>
+</body>
+</html>
