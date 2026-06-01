@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>זוהרת ניר כהן — אשת תוכן</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -344,27 +345,44 @@
     .lp-card:hover .lp-arr { transform: translateX(-5px); }
 
     /* ── ARTICLES ── */
-    .articles { background: var(--ink-2); padding: 110px 60px; }
-    .articles-hd { margin-bottom: 72px; }
-    .articles-hd .lbl { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--terra-l); font-weight: 500; margin-bottom: 18px; display: block; }
-    .articles-hd h2 { font-family: var(--f-d); font-size: clamp(34px,6vw,78px); font-weight: 700; line-height: 1; color: var(--parch); max-width: 660px; }
+    .articles { background: var(--parch-2); padding: 110px 60px; }
+    .articles-hd { margin-bottom: 64px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; }
+    .articles-hd .lbl { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--terra); font-weight: 500; margin-bottom: 18px; display: block; }
+    .articles-hd h2 { font-family: var(--f-d); font-size: clamp(30px,5vw,62px); font-weight: 700; line-height: 1; color: var(--ink); }
+    .articles-hd-link { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--terra); text-decoration: none; border-bottom: 1px solid rgba(158,50,16,.3); padding-bottom: 2px; white-space: nowrap; align-self: flex-end; transition: border-color .2s; }
+    .articles-hd-link:hover { border-color: var(--terra); }
 
-    .ag { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    /* Articles link list */
+    .art-list { list-style: none; padding: 0; margin: 0; }
+    .art-list li { border-bottom: 1px solid var(--parch-3); }
+    .art-list li:first-child { border-top: 1px solid var(--parch-3); }
+    .art-list a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0; text-decoration: none; gap: 20px;
+      transition: color .2s;
+    }
+    .art-list a:hover { color: var(--terra); }
+    .art-list a:hover .art-arr { transform: translateX(-6px); color: var(--terra); }
+    .art-issue { font-size: .62rem; color: var(--terra); font-weight: 500; letter-spacing: .06em; white-space: nowrap; flex-shrink: 0; }
+    .art-title { font-family: var(--f-d); font-size: clamp(14px,1.5vw,17px); font-weight: 700; color: var(--ink); line-height: 1.4; flex: 1; transition: color .2s; }
+    .art-list a:hover .art-title { color: var(--terra); }
+    .art-arr { font-size: 1rem; color: var(--parch-3); transition: transform .2s, color .2s; flex-shrink: 0; }
 
-    .ac { background: rgba(255,255,255,.03); padding: 48px 44px; text-decoration: none; display: flex; flex-direction: column; border: 1px solid transparent; transition: background .3s, border-color .3s; position: relative; overflow: hidden; }
-    .ac::after { content: ''; position: absolute; bottom: 0; right: 0; width: 100%; height: 2px; background: var(--terra); transform: scaleX(0); transform-origin: left; transition: transform .42s var(--ease); }
-    .ac:hover { background: rgba(255,255,255,.05); border-color: rgba(201,168,112,.1); }
-    .ac:hover::after { transform: scaleX(1); }
-
-    .ac-bg { position: absolute; bottom: 16px; left: 28px; font-family: var(--f-d); font-size: 7rem; font-weight: 900; color: rgba(201,168,112,.05); line-height: 1; user-select: none; transition: color .3s; }
-    .ac:hover .ac-bg { color: rgba(201,168,112,.09); }
-
-    .ac-pub { font-size: .6rem; letter-spacing: .24em; text-transform: uppercase; color: var(--terra-l); font-weight: 500; margin-bottom: 20px; position: relative; z-index: 1; }
-    .ac-title { font-family: var(--f-d); font-size: clamp(18px,2.2vw,26px); font-weight: 500; color: var(--parch); line-height: 1.35; margin-bottom: 18px; position: relative; z-index: 1; }
-    .ac-desc { font-size: .87rem; color: rgba(245,235,216,.4); line-height: 1.75; font-weight: 300; flex: 1; position: relative; z-index: 1; }
-    .ac-cta { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sand); margin-top: 32px; display: flex; align-items: center; gap: 8px; position: relative; z-index: 1; }
-    .ac-arr { display: inline-block; transition: transform .25s; }
-    .ac:hover .ac-arr { transform: translateX(-6px); }
+    /* Mako food section */
+    .mako-section { margin-top: 52px; padding-top: 52px; border-top: 1px solid var(--parch-3); }
+    .mako-section .lbl { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--terra); font-weight: 500; margin-bottom: 24px; display: block; }
+    .mako-link-card {
+      display: flex; align-items: center; gap: 24px; padding: 28px 32px;
+      background: #FDFAF4; border: 1px solid var(--parch-3); text-decoration: none;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .mako-link-card:hover { border-color: var(--terra); transform: translateX(-4px); box-shadow: 4px 4px 20px rgba(12,10,7,.08); }
+    .mako-icon { width: 52px; height: 52px; background: var(--terra); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mako-icon svg { width: 24px; height: 24px; fill: var(--parch); }
+    .mako-text h3 { font-family: var(--f-d); font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .mako-text p { font-size: .82rem; color: var(--muted-fg); font-weight: 300; }
+    .mako-arr { margin-right: auto; font-size: 1.2rem; color: var(--parch-3); transition: color .2s, transform .2s; }
+    .mako-link-card:hover .mako-arr { color: var(--terra); transform: translateX(-6px); }
 
     /* ── CONTACT ── */
     .contact { background: var(--ink); padding: 152px 60px; text-align: center; position: relative; overflow: hidden; }
@@ -414,8 +432,9 @@
       .landings { padding: 80px 28px; }
       .lp-grid { grid-template-columns: 1fr; }
       .articles { padding: 80px 28px; }
-      .ag { grid-template-columns: 1fr; gap: 1px; }
-      .ac { padding: 36px 28px; }
+      .articles-hd { flex-direction: column; align-items: flex-start; }
+      .mag-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .mako-link-card { flex-wrap: wrap; }
       .contact { padding: 100px 28px; }
       footer { padding: 22px 28px; flex-direction: column; gap: 8px; text-align: center; }
     }
@@ -445,8 +464,8 @@
     <div class="hero-rule"></div>
     <p class="hero-eyebrow">אשת תוכן &nbsp;·&nbsp; תחקירנית &nbsp;·&nbsp; מנהלת דיגיטל &nbsp;·&nbsp; מודיעין</p>
     <h1 class="hero-name">
-      <span class="fn">זוהרת</span>
-      <span class="ln">ניר כהן</span>
+      <span class="fn">זוֹהרת</span>
+      <span class="ln">נִיר כֹּהֵן</span>
     </h1>
     <div class="hero-sep"></div>
     <p class="hero-tag">
@@ -460,12 +479,6 @@
     </div>
   </div>
 
-  <div class="hero-stats">
-    <div class="stat"><span class="st-n">55K</span><span class="st-l">קהילת פודוס</span></div>
-    <div class="stat"><span class="st-n">8+</span><span class="st-l">פרסומות ותסריטים</span></div>
-    <div class="stat"><span class="st-n">7</span><span class="st-l">דיוורים שיווקיים</span></div>
-    <div class="stat"><span class="st-n">מודיעין</span><span class="st-l">עיר הבית</span></div>
-  </div>
 </section>
 
 <!-- ABOUT -->
@@ -479,7 +492,7 @@
 
   <div class="about-text rv">
     <span class="lbl">מי אני</span>
-    <h2>לוקחת את הסיפור<br>ממחשבה לרגש</h2>
+    <h2>לוֹקַחַת אֶת הַסִּיפּוּר<br>מִמַּחְשָׁבָה לָרֶגֶשׁ</h2>
     <p>אני <strong>זוהרת ניר כהן</strong> — תחקירנית, כותבת ועורכת תוכן עם ניסיון עשיר בשיווק דיגיטלי, קולינריה ותיירות.</p>
     <p>כיום <strong>מנהלת דיגיטל בחברת תיירות ירושלמית</strong> — אחראית על אסטרטגיית תוכן, קמפיינים ודיוורים שיווקיים. במקביל, מנהלת <strong>קהילת פודוס עם 55 אלף עוקבים</strong>.</p>
     <p>לשעבר עורכת אתר <a href="http://leeba.org.il/" target="_blank" rel="noopener"><strong>ליבא</strong></a>. מאמינה שכל תוכן טוב מתחיל בסיפור אמיתי.</p>
@@ -505,7 +518,7 @@
   <div class="scripts-hd rv">
     <div>
       <span class="lbl">תסריטים ופרסומות</span>
-      <h2>כשמילים<br>מקבלות חיים</h2>
+      <h2>כְּשֶׁמִּילִים<br>מְקַבְּלוֹת חַיִּים</h2>
     </div>
     <p>תסריטים לסרטוני תדמית, פרסומות ורילס לקמפיינים דיגיטליים. לחצו על הסרטון לצפייה.</p>
   </div>
@@ -594,7 +607,7 @@
   <div class="nl-top rv">
     <div>
       <span class="lbl">דיוורים שיווקיים</span>
-      <h2>כותבת ומעצבת<br>מא׳ עד ת׳</h2>
+      <h2>כּוֹתֶבֶת וּמְעַצֶּבֶת<br>מֵאָ׳ עַד תָּ׳</h2>
     </div>
     <p>דיוורים שכתבתי (ובחלקם גם עיצבתי) עבור חברת התיירות. כל דיוור — סיפור קצר שמזמין לחוות את ירושלים.</p>
   </div>
@@ -635,54 +648,30 @@
 <section class="landings" id="landings">
   <div class="landings-hd rv">
     <span class="lbl">דפי נחיתה</span>
-    <h2>כתיבה שממירה<br>מבקרים ללקוחות</h2>
+    <h2>כְּתִיבָה שֶׁמְּמִירָה<br>מְבַקְּרִים לְלָקוֹחוֹת</h2>
   </div>
 
   <div class="lp-grid">
     <a class="lp-card rv" href="https://dr-dadi.co.il/harada-dentalit/" target="_blank" rel="noopener">
       <div class="lp-preview">
-        <div class="lp-screen">
-          <div class="lp-screen-bar">
-            <span class="lp-dot"></span><span class="lp-dot"></span><span class="lp-dot"></span>
-          </div>
-          <div class="lp-screen-content">
-            <div class="lp-line accent"></div>
-            <div class="lp-line wide"></div>
-            <div class="lp-line med"></div>
-            <div class="lp-line short" style="margin-top:6px"></div>
-            <div class="lp-line wide"></div>
-            <div class="lp-line med"></div>
-          </div>
-        </div>
+        <img src="תמונה  אתר דר דאדי.jpg" alt="דף נחיתה ד״ר דדי" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;" />
       </div>
       <div class="lp-body">
         <p class="lp-cat">רפואה · שיניים</p>
-        <h3 class="lp-title">ד״ר דדי — Harada Dentalit</h3>
-        <p class="lp-desc">דף נחיתה לקליניקת שיניים — כתיבה שיווקית שמשלבת מקצועיות ואמינות עם מסר ברור.</p>
+        <h3 class="lp-title">ד״ר שרה דאדי</h3>
+        <p class="lp-desc">דף נחיתה לקליניקה לטיפולי שיניים — מותאם במיוחד לבעלי חרדה דנטלית.</p>
         <span class="lp-link">לצפייה בדף <span class="lp-arr">←</span></span>
       </div>
     </a>
 
     <a class="lp-card rv" href="https://chanitzamer.co.il/" target="_blank" rel="noopener">
       <div class="lp-preview">
-        <div class="lp-screen">
-          <div class="lp-screen-bar">
-            <span class="lp-dot"></span><span class="lp-dot"></span><span class="lp-dot"></span>
-          </div>
-          <div class="lp-screen-content">
-            <div class="lp-line accent"></div>
-            <div class="lp-line wide"></div>
-            <div class="lp-line med"></div>
-            <div class="lp-line short" style="margin-top:6px"></div>
-            <div class="lp-line wide"></div>
-            <div class="lp-line med"></div>
-          </div>
-        </div>
+        <img src="תמונה אתר חני צאמר.jpg" alt="אתר חני צמר" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;" />
       </div>
       <div class="lp-body">
-        <p class="lp-cat">אתר אישי</p>
-        <h3 class="lp-title">חני צמר</h3>
-        <p class="lp-desc">אתר אישי — כתיבה שמשקפת את האישיות, את המסר ואת הקהל הנכון.</p>
+        <p class="lp-cat">דיבור נשי אישי</p>
+        <h3 class="lp-title">חני צאמר</h3>
+        <p class="lp-desc">כתיבת תוכן לאתר עבור יועצת משפחתית המתמחה במוגנות לקהל החרדי.</p>
         <span class="lp-link">לצפייה בדף <span class="lp-arr">←</span></span>
       </div>
     </a>
@@ -692,26 +681,81 @@
 <!-- ARTICLES -->
 <section class="articles" id="articles">
   <div class="articles-hd rv">
-    <span class="lbl">כתיבה וכתבות</span>
-    <h2>עיתונאות,<br>תחקיר וקולינריה</h2>
+    <div>
+      <span class="lbl">כתיבה וכתבות</span>
+      <h2>עִיתּוֹנָאוּת,<br>תַּחְקִיר וְקוּלִינַרְיָה</h2>
+    </div>
+    <a class="articles-hd-link" href="https://share.google/7K0h8KAPQfJr14sld" target="_blank" rel="noopener">לכל הכתבות ←</a>
   </div>
 
-  <div class="ag">
-    <a class="ac rv" href="https://share.google/7K0h8KAPQfJr14sld" target="_blank" rel="noopener">
-      <span class="ac-bg" aria-hidden="true">01</span>
-      <p class="ac-pub">המקום · מגזין</p>
-      <h3 class="ac-title">כתבות זוהרת ניר כהן במגזין המקום</h3>
-      <p class="ac-desc">כתבות עומק ותחקירים שפורסמו במגזין המקום — עיתונאות איכותית ותוכן בעל ערך.</p>
-      <span class="ac-cta">לקריאה <span class="ac-arr">←</span></span>
-    </a>
-    <a class="ac rv" href="https://share.google/c0bNSlSQghKcFp0Rg" target="_blank" rel="noopener">
-      <span class="ac-bg" aria-hidden="true">02</span>
-      <p class="ac-pub">מאקו · אוכל טוב</p>
-      <h3 class="ac-title">כתבות קולינריות — פודוס במאקו</h3>
-      <p class="ac-desc">כתבות קולינריות של קהילת פודוס בערוץ "אוכל טוב" — מסעדות, מתכונים וטעמים.</p>
-      <span class="ac-cta">לקריאה <span class="ac-arr">←</span></span>
+  <!-- מגזין המקום -->
+  <ul class="art-list rv">
+    <li>
+      <a href="https://share.google/7K0h8KAPQfJr14sld" target="_blank" rel="noopener">
+        <span class="art-issue">המקום · גיליון 47</span>
+        <span class="art-title">תורתן אומנתן – מהפך לימוד התורה הנשי</span>
+        <span class="art-arr">←</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://share.google/7K0h8KAPQfJr14sld" target="_blank" rel="noopener">
+        <span class="art-issue">המקום · גיליון 51</span>
+        <span class="art-title">קרובים-רחוקים: מה קרה לקשרי החברויות שלנו בעידן הדיגיטלי?</span>
+        <span class="art-arr">←</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://share.google/7K0h8KAPQfJr14sld" target="_blank" rel="noopener">
+        <span class="art-issue">המקום · גיליון 52</span>
+        <span class="art-title">כשרק הבינה מבינה אותך</span>
+        <span class="art-arr">←</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://share.google/7K0h8KAPQfJr14sld" target="_blank" rel="noopener">
+        <span class="art-issue">המקום · גיליון 53</span>
+        <span class="art-title">כשהבינה מגישה סמינריון: האם האקדמיה בדרכה להיות הנוקיה הבאה?</span>
+        <span class="art-arr">←</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://share.google/7K0h8KAPQfJr14sld" target="_blank" rel="noopener">
+        <span class="art-issue">המקום · גיליון 27</span>
+        <span class="art-title">השוויצר מאיסטנבול: נישואים בין-עדתיים בציבור החרדי</span>
+        <span class="art-arr">←</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://share.google/7K0h8KAPQfJr14sld" target="_blank" rel="noopener">
+        <span class="art-issue">המקום · גיליון 39</span>
+        <span class="art-title">יש לי ריעון</span>
+        <span class="art-arr">←</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://share.google/7K0h8KAPQfJr14sld" target="_blank" rel="noopener">
+        <span class="art-issue">המקום · גיליון 44</span>
+        <span class="art-title">פאנצ׳ עם פאה: הקומוניקאיות של המגזר מדברות</span>
+        <span class="art-arr">←</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- מאקו פודוס -->
+  <div class="mako-section rv">
+    <span class="lbl">קולינריה · פודוס במאקו</span>
+    <a class="mako-link-card" href="https://share.google/c0bNSlSQghKcFp0Rg" target="_blank" rel="noopener">
+      <div class="mako-icon">
+        <svg viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+      </div>
+      <div class="mako-text">
+        <h3>כתבות קולינריות של פודוס במאקו</h3>
+        <p>כתבות בערוץ "אוכל טוב" — מסעדות, מתכונים, וטעמים מהקהילה הקולינרית של פודוס (55K)</p>
+      </div>
+      <span class="mako-arr">←</span>
     </a>
   </div>
+
 </section>
 
 <!-- CONTACT -->
